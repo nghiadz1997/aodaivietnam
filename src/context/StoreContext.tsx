@@ -109,19 +109,19 @@ interface StoreContextValue {
 const StoreContext = createContext<StoreContextValue | null>(null);
 
 const STORAGE_KEYS = {
-  PRODUCTS: 'nova_2027_products',
-  CATEGORIES: 'nova_2027_categories',
-  ORDERS: 'nova_2027_orders',
-  COUPONS: 'nova_2027_coupons',
-  REVIEWS: 'nova_2027_reviews',
-  BANNERS: 'nova_2027_banners',
-  CART: 'nova_2027_cart',
-  WISHLIST: 'nova_2027_wishlist',
-  USER: 'nova_2027_user',
-  USERS_DB: 'nova_2027_users_db',
-  MODE: 'nova_2027_mode',
-  EFFECTS: 'nova_2027_effects',
-  LOOKBOOK: 'nova_2027_lookbook',
+  PRODUCTS: 'nova_2027_v2_products',
+  CATEGORIES: 'nova_2027_v2_categories',
+  ORDERS: 'nova_2027_v2_orders',
+  COUPONS: 'nova_2027_v2_coupons',
+  REVIEWS: 'nova_2027_v2_reviews',
+  BANNERS: 'nova_2027_v2_banners',
+  CART: 'nova_2027_v2_cart',
+  WISHLIST: 'nova_2027_v2_wishlist',
+  USER: 'nova_2027_v2_user',
+  USERS_DB: 'nova_2027_v2_users_db',
+  MODE: 'nova_2027_v2_mode',
+  EFFECTS: 'nova_2027_v2_effects',
+  LOOKBOOK: 'nova_2027_v2_lookbook',
 };
 
 function loadJSON<T>(key: string, fallback: T): T {
