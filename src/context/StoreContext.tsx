@@ -606,7 +606,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     };
     setProducts((prev) => [newProduct, ...prev]);
     if (isFirebaseConfigured) {
-      setDoc(doc(db, 'products', newProduct.id), newProduct).catch(() => {});
+      setDoc(doc(db, 'products', newProduct.id), JSON.parse(JSON.stringify(newProduct))).catch(() => {});
     }
     showToast(`Đã thêm sản phẩm "${newProduct.name}".`, 'success');
   };
@@ -617,7 +617,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         if (p.id !== id) return p;
         const updated = { ...p, ...data };
         if (isFirebaseConfigured) {
-          setDoc(doc(db, 'products', id), updated).catch(() => {});
+          setDoc(doc(db, 'products', id), JSON.parse(JSON.stringify(updated))).catch(() => {});
         }
         return updated;
       })
