@@ -27,7 +27,7 @@ import {
 } from 'recharts';
 import { useStore } from '../context/StoreContext';
 import { formatDateVN, formatVND, normalizeImageUrl, compressImageFile } from '../utils/format';
-import { SEED_CATEGORIES, SEED_PRODUCTS } from '../data/seedData';
+import { SEED_CATEGORIES } from '../data/seedData';
 import type { CategorySlug, OrderStatus, Product } from '../types';
 
 const REVENUE_DATA = [
