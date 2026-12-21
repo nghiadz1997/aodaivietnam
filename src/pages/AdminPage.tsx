@@ -93,6 +93,8 @@ export const AdminPage: React.FC = () => {
   const [editOrigPrice, setEditOrigPrice] = useState(0);
   const [editSalePrice, setEditSalePrice] = useState(0);
   const [editStock, setEditStock] = useState(0);
+  const [editMaterial, setEditMaterial] = useState('');
+  const [editDescription, setEditDescription] = useState('');
   const [editImage, setEditImage] = useState('');
   const [editExtraImages, setEditExtraImages] = useState('');
 
@@ -245,6 +247,8 @@ export const AdminPage: React.FC = () => {
     setEditOrigPrice(p.originalPrice);
     setEditSalePrice(p.salePrice);
     setEditStock(p.stock);
+    setEditMaterial(p.material);
+    setEditDescription(p.description);
     setEditImage(p.images[0] || '');
     setEditExtraImages(p.images.slice(1).join('\n'));
   };
@@ -272,6 +276,8 @@ export const AdminPage: React.FC = () => {
       salePrice: editSalePrice,
       discountPercent,
       stock: editStock,
+      material: editMaterial,
+      description: editDescription,
       images: allImages.length > 0 ? allImages : editingProduct.images,
       status: editStock > 0 ? 'active' : 'out_of_stock',
     });
@@ -419,21 +425,12 @@ export const AdminPage: React.FC = () => {
       {/* PRODUCTS TAB */}
       {tab === 'products' && (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-8">
-          <div className="mb-4 flex flex-wrap justify-end gap-2">
-            <button
-              onClick={() => {
-                SEED_PRODUCTS.forEach((p) => updateProduct(p.id, p));
-                showToast(`Đã đồng bộ ${SEED_PRODUCTS.length} sản phẩm chuẩn lên Firebase Cloud!`, 'success');
-              }}
-              className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37] bg-[#2A1810] px-5 py-2.5 text-xs font-bold text-[#D4AF37] hover:bg-black"
-            >
-              <Database className="h-4 w-4" /> Đồng bộ tất cả lên Cloud
-            </button>
+          <div className="mb-4 flex justify-end">
             <button
               onClick={() => setShowAddProduct(!showAddProduct)}
               className="inline-flex items-center gap-2 rounded-full bg-[#A50021] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#D71920]"
             >
-              <Plus className="h-4 w-4" /> Upload sản phẩm mới
+              <Plus className="h-4 w-4" /> Thêm sản phẩm mới
             </button>
           </div>
 
@@ -656,6 +653,24 @@ export const AdminPage: React.FC = () => {
                     value={editStock}
                     onChange={(e) => setEditStock(Number(e.target.value))}
                     className="mt-1 w-full rounded-xl border border-[#D4AF37]/40 px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="text-xs font-semibold">Chất liệu</label>
+                  <input
+                    type="text"
+                    value={editMaterial}
+                    onChange={(e) => setEditMaterial(e.target.value)}
+                    className="mt-1 w-full rounded-xl border border-[#D4AF37]/40 px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="text-xs font-semibold">Mô tả sản phẩm</label>
+                  <textarea
+                    rows={2}
+                    value={editDescription}
+                    onChange={(e) => setEditDescription(e.target.value)}
+                    className="mt-1 w-full rounded-xl border border-[#D4AF37]/40 px-3 py-2 text-xs"
                   />
                 </div>
                 <div>
