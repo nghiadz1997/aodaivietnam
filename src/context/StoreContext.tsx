@@ -152,10 +152,10 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   );
   const [lookbookImages, setLookbookImages] = useState<string[]>(() =>
     loadJSON<string[]>(STORAGE_KEYS.LOOKBOOK, [
-      'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=80',
-      'https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=700&q=80',
-      'https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=80',
-      'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80',
+      'https://cdn.hstatic.net/products/1000136076/ad_van_suong_hong_ung_1_7cb33e8cd3fa4f7da7a2dca9923188eb.png',
+      'https://cdn.hstatic.net/products/1000136076/ad_van_suong_vang_1_c23e56cf3c5a4eb6af90e2133a9a2f3a.png',
+      'https://cdn.hstatic.net/products/1000136076/ad_van_hoa_do_1_ad7e52e35c994669bda3b32a5e6f38b7.png',
+      'https://cdn.hstatic.net/products/1000136076/ad_van_kieu_trang_kem_1_bcc4a40685b14690b86c1bc60999a4d0.png',
     ])
   );
   const [orders, setOrders] = useState<Order[]>(() =>
