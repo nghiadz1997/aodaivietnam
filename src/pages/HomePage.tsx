@@ -478,20 +478,32 @@ export const HomePage: React.FC = () => {
           </h2>
         </div>
         <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
-          {lookbookImages.map((src, i) => (
-            <div
-              key={i}
-              className="group aspect-[3/4] overflow-hidden rounded-2xl border border-[#D4AF37]/25"
-            >
-              <img
-                src={src}
-                alt={`Lookbook ${i + 1}`}
-                loading="lazy"
-                referrerPolicy="no-referrer"
-                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-            </div>
-          ))}
+          {lookbookImages.map((src, i) => {
+            const lookbookFallbacks = [
+              'https://cdn.hstatic.net/products/1000136076/ad_van_suong_hong_ung_1_7cb33e8cd3fa4f7da7a2dca9923188eb.png',
+              'https://cdn.hstatic.net/products/1000136076/ad_van_suong_vang_1_c23e56cf3c5a4eb6af90e2133a9a2f3a.png',
+              'https://cdn.hstatic.net/products/1000136076/ad_van_hoa_do_1_ad7e52e35c994669bda3b32a5e6f38b7.png',
+              'https://cdn.hstatic.net/products/1000136076/ad_van_kieu_trang_kem_1_bcc4a40685b14690b86c1bc60999a4d0.png',
+            ];
+            return (
+              <div
+                key={i}
+                className="group aspect-[3/4] overflow-hidden rounded-2xl border border-[#D4AF37]/25"
+              >
+                <img
+                  src={src}
+                  alt={`Lookbook ${i + 1}`}
+                  referrerPolicy="no-referrer"
+                  onError={(e) => {
+                    const target = e.currentTarget;
+                    const fb = lookbookFallbacks[i % lookbookFallbacks.length];
+                    if (target.src !== fb) target.src = fb;
+                  }}
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+              </div>
+            );
+          })}
         </div>
       </section>
 
