@@ -908,9 +908,20 @@ export const AdminPage: React.FC = () => {
 
           {/* Bộ sưu tập Tết 2027 */}
           <div className="border-t border-[#F5EBD9] pt-6">
-            <h3 className="font-serif text-lg font-bold text-[#2A1810]">
-              Ảnh Bộ Sưu Tập Tết 2027
-            </h3>
+            <div className="flex items-center justify-between">
+              <h3 className="font-serif text-lg font-bold text-[#2A1810]">
+                Ảnh Bộ Sưu Tập Tết 2027
+              </h3>
+              <button
+                type="button"
+                onClick={() => {
+                  categories.forEach((c) => updateCategoryImage(c.id, c.image));
+                }}
+                className="rounded-full bg-[#2A1810] px-4 py-1.5 text-xs font-bold text-[#D4AF37]"
+              >
+                Đồng bộ Bộ Sưu Tập lên Cloud
+              </button>
+            </div>
             <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {categories.map((cat) => (
                 <div
@@ -941,9 +952,20 @@ export const AdminPage: React.FC = () => {
 
           {/* Khoảnh khắc xuân 2027 (Lookbook) */}
           <div className="border-t border-[#F5EBD9] pt-6">
-            <h3 className="font-serif text-lg font-bold text-[#2A1810]">
-              Ảnh Khoảnh Khắc Xuân 2027 (Lookbook)
-            </h3>
+            <div className="flex items-center justify-between">
+              <h3 className="font-serif text-lg font-bold text-[#2A1810]">
+                Ảnh Khoảnh Khắc Xuân 2027 (Lookbook)
+              </h3>
+              <button
+                type="button"
+                onClick={() => {
+                  lookbookImages.forEach((img, idx) => updateLookbookImage(idx, img));
+                }}
+                className="rounded-full bg-[#2A1810] px-4 py-1.5 text-xs font-bold text-[#D4AF37]"
+              >
+                Đồng bộ Lookbook lên Cloud
+              </button>
+            </div>
             <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {lookbookImages.map((img, idx) => (
                 <div
