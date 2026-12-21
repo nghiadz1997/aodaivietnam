@@ -7,7 +7,14 @@ import {
   signOut,
   updateProfile as fbUpdateProfile,
 } from 'firebase/auth';
-import { auth } from '../lib/firebase';
+import {
+  collection,
+  deleteDoc,
+  doc,
+  onSnapshot,
+  setDoc,
+} from 'firebase/firestore';
+import { auth, db, isFirebaseConfigured } from '../lib/firebase';
 import type {
   Banner,
   CartItem,
@@ -29,7 +36,6 @@ import {
   SEED_REVIEWS,
 } from '../data/seedData';
 import { generateOrderCode } from '../utils/format';
-import { isFirebaseConfigured } from '../lib/firebase';
 
 export type DataMode = 'demo' | 'firebase';
 
@@ -128,6 +134,14 @@ function loadJSON<T>(key: string, fallback: T): T {
   }
 }
 
+function saveJSON<T>(key: string, value: T): void {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Ignore QuotaExceededError when large base64 images are stored
+  }
+}
+
 export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [dataMode, setDataModeState] = useState<DataMode>(() =>
     loadJSON<DataMode>(STORAGE_KEYS.MODE, 'demo')
@@ -173,48 +187,66 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(products));
+    saveJSON(STORAGE_KEYS.PRODUCTS, products);
   }, [products]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(orders));
+    saveJSON(STORAGE_KEYS.ORDERS, orders);
   }, [orders]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.COUPONS, JSON.stringify(coupons));
+    saveJSON(STORAGE_KEYS.COUPONS, coupons);
   }, [coupons]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.REVIEWS, JSON.stringify(reviews));
+    saveJSON(STORAGE_KEYS.REVIEWS, reviews);
   }, [reviews]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.BANNERS, JSON.stringify(banners));
+    saveJSON(STORAGE_KEYS.BANNERS, banners);
   }, [banners]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.CATEGORIES, JSON.stringify(categories));
+    saveJSON(STORAGE_KEYS.CATEGORIES, categories);
   }, [categories]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.LOOKBOOK, JSON.stringify(lookbookImages));
+    saveJSON(STORAGE_KEYS.LOOKBOOK, lookbookImages);
   }, [lookbookImages]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(cart));
+    saveJSON(STORAGE_KEYS.CART, cart);
   }, [cart]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.WISHLIST, JSON.stringify(wishlist));
+    saveJSON(STORAGE_KEYS.WISHLIST, wishlist);
   }, [wishlist]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(user));
+    saveJSON(STORAGE_KEYS.USER, user);
   }, [user]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.EFFECTS, JSON.stringify(effectsEnabled));
+    saveJSON(STORAGE_KEYS.EFFECTS, effectsEnabled);
   }, [effectsEnabled]);
+
+  // Sync products from Cloud Firestore so Vercel & all devices stay in sync
+  useEffect(() => {
+    if (!isFirebaseConfigured) return;
+    const unsub = onSnapshot(
+      collection(db, 'products'),
+      (snap) => {
+        if (!snap.empty) {
+          const remoteProducts = snap.docs.map((d) => d.data() as Product);
+          setProducts(remoteProducts);
+        }
+      },
+      () => {
+        // Fallback silently to localStorage if Firestore rules/network block
+      }
+    );
+    return () => unsub();
+  }, []);
 
   const setDataMode = (mode: DataMode) => {
     if (mode === 'firebase' && !isFirebaseConfigured) {
@@ -550,16 +582,31 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       createdAt: new Date().toISOString(),
     };
     setProducts((prev) => [newProduct, ...prev]);
+    if (isFirebaseConfigured) {
+      setDoc(doc(db, 'products', newProduct.id), newProduct).catch(() => {});
+    }
     showToast(`Đã thêm sản phẩm "${newProduct.name}".`, 'success');
   };
 
   const updateProduct = (id: string, data: Partial<Product>) => {
-    setProducts((prev) => prev.map((p) => (p.id === id ? { ...p, ...data } : p)));
+    setProducts((prev) =>
+      prev.map((p) => {
+        if (p.id !== id) return p;
+        const updated = { ...p, ...data };
+        if (isFirebaseConfigured) {
+          setDoc(doc(db, 'products', id), updated).catch(() => {});
+        }
+        return updated;
+      })
+    );
     showToast('Đã cập nhật sản phẩm.', 'success');
   };
 
   const deleteProduct = (id: string) => {
     setProducts((prev) => prev.filter((p) => p.id !== id));
+    if (isFirebaseConfigured) {
+      deleteDoc(doc(db, 'products', id)).catch(() => {});
+    }
     showToast('Đã xóa sản phẩm.', 'info');
   };
 
