@@ -45,8 +45,6 @@ export const AdminPage: React.FC = () => {
     user,
     login,
     logout,
-    dataMode,
-    setDataMode,
     products,
     categories,
     orders,
