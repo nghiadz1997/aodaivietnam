@@ -238,7 +238,13 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       (snap) => {
         if (!snap.empty) {
           const remoteProducts = snap.docs.map((d) => d.data() as Product);
-          setProducts(remoteProducts);
+          setProducts((prev) => {
+            const map = new Map(prev.map((p) => [p.id, p]));
+            remoteProducts.forEach((item) => map.set(item.id, item));
+            return Array.from(map.values()).sort((a, b) =>
+              b.createdAt.localeCompare(a.createdAt)
+            );
+          });
         }
       },
       () => {
