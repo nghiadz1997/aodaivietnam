@@ -26,7 +26,7 @@ import {
   ResponsiveContainer,
 } from 'recharts';
 import { useStore } from '../context/StoreContext';
-import { formatDateVN, formatVND, normalizeImageUrl } from '../utils/format';
+import { formatDateVN, formatVND, normalizeImageUrl, compressImageFile } from '../utils/format';
 import type { CategorySlug, OrderStatus, Product } from '../types';
 
 const REVENUE_DATA = [
@@ -185,17 +185,16 @@ export const AdminPage: React.FC = () => {
 
   const uniqueCustomers = new Set(orders.map((o) => o.email)).size;
 
-  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        setPImage(reader.result);
-        showToast('Đã tải ảnh sản phẩm lên!', 'success');
-      }
-    };
-    reader.readAsDataURL(file);
+    try {
+      const compressed = await compressImageFile(file);
+      setPImage(compressed);
+      showToast('Đã tải & tối ưu ảnh sản phẩm!', 'success');
+    } catch {
+      showToast('Không thể đọc file ảnh này.', 'error');
+    }
   };
 
   const handleCreateProduct = (e: React.FormEvent) => {
@@ -669,14 +668,11 @@ export const AdminPage: React.FC = () => {
                         type="file"
                         accept="image/*"
                         className="hidden"
-                        onChange={(e) => {
+                        onChange={async (e) => {
                           const file = e.target.files?.[0];
                           if (!file) return;
-                          const reader = new FileReader();
-                          reader.onload = () => {
-                            if (typeof reader.result === 'string') setEditImage(reader.result);
-                          };
-                          reader.readAsDataURL(file);
+                          const compressed = await compressImageFile(file);
+                          setEditImage(compressed);
                         }}
                       />
                     </label>
@@ -891,14 +887,11 @@ export const AdminPage: React.FC = () => {
                   type="file"
                   accept="image/*"
                   className="hidden"
-                  onChange={(e) => {
+                  onChange={async (e) => {
                     const file = e.target.files?.[0];
                     if (!file) return;
-                    const reader = new FileReader();
-                    reader.onload = () => {
-                      if (typeof reader.result === 'string') setBImage(reader.result);
-                    };
-                    reader.readAsDataURL(file);
+                    const compressed = await compressImageFile(file, 1400, 0.8);
+                    setBImage(compressed);
                   }}
                 />
               </label>
