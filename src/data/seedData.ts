@@ -20,7 +20,7 @@ export const SEED_CATEGORIES: Category[] = [
     slug: 'ao-dai-gia-dinh',
     name: 'Áo dài gia đình',
     description: 'Bộ sưu tập đồng điệu cho cả gia đình du xuân, chụp ảnh Tết sum vầy.',
-    image: 'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=900&q=80',
+    image: 'https://cdn.hstatic.net/products/1000136076/ad_van_hoa_hong_vo_do_1_a6ad5263e5144a6c8d6a43345c5169e4.png',
   },
   {
     id: 'cat-4',
