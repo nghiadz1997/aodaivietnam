@@ -228,10 +228,10 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     saveJSON(STORAGE_KEYS.EFFECTS, effectsEnabled);
   }, [effectsEnabled]);
 
-  // Sync products from Cloud Firestore so Vercel & all devices stay in sync
+  // Sync products & site content (banners, categories, lookbook) from Cloud Firestore
   useEffect(() => {
     if (!isFirebaseConfigured) return;
-    const unsub = onSnapshot(
+    const unsubProducts = onSnapshot(
       collection(db, 'products'),
       (snap) => {
         if (!snap.empty) {
@@ -245,11 +245,30 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           });
         }
       },
-      () => {
-        // Fallback silently to localStorage if Firestore rules/network block
-      }
+      () => {}
     );
-    return () => unsub();
+
+    const unsubSettings = onSnapshot(
+      doc(db, 'settings', 'site_content'),
+      (snap) => {
+        if (snap.exists()) {
+          const data = snap.data() as {
+            banners?: Banner[];
+            categories?: Category[];
+            lookbookImages?: string[];
+          };
+          if (data.banners) setBanners(data.banners);
+          if (data.categories) setCategories(data.categories);
+          if (data.lookbookImages) setLookbookImages(data.lookbookImages);
+        }
+      },
+      () => {}
+    );
+
+    return () => {
+      unsubProducts();
+      unsubSettings();
+    };
   }, []);
 
   const setDataMode = (mode: DataMode) => {
@@ -642,17 +661,35 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   };
 
   const updateBanner = (id: string, data: Partial<Banner>) => {
-    setBanners((prev) => prev.map((b) => (b.id === id ? { ...b, ...data } : b)));
+    setBanners((prev) => {
+      const next = prev.map((b) => (b.id === id ? { ...b, ...data } : b));
+      if (isFirebaseConfigured) {
+        setDoc(doc(db, 'settings', 'site_content'), { banners: next }, { merge: true }).catch(() => {});
+      }
+      return next;
+    });
     showToast('Đã cập nhật Banner trang chủ!', 'success');
   };
 
   const updateCategoryImage = (id: string, image: string) => {
-    setCategories((prev) => prev.map((c) => (c.id === id ? { ...c, image } : c)));
+    setCategories((prev) => {
+      const next = prev.map((c) => (c.id === id ? { ...c, image } : c));
+      if (isFirebaseConfigured) {
+        setDoc(doc(db, 'settings', 'site_content'), { categories: next }, { merge: true }).catch(() => {});
+      }
+      return next;
+    });
     showToast('Đã cập nhật ảnh bộ sưu tập!', 'success');
   };
 
   const updateLookbookImage = (index: number, image: string) => {
-    setLookbookImages((prev) => prev.map((img, i) => (i === index ? image : img)));
+    setLookbookImages((prev) => {
+      const next = prev.map((img, i) => (i === index ? image : img));
+      if (isFirebaseConfigured) {
+        setDoc(doc(db, 'settings', 'site_content'), { lookbookImages: next }, { merge: true }).catch(() => {});
+      }
+      return next;
+    });
     showToast('Đã cập nhật ảnh Lookbook!', 'success');
   };
 
