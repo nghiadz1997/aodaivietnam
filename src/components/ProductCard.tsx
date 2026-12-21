@@ -17,6 +17,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }
 
   const primaryImg = product.images[0];
   const secondaryImg = product.images[1] || product.images[0];
+  const fallbackImg =
+    'https://cdn.hstatic.net/products/1000136076/ad_van_suong_hong_ung_1_7cb33e8cd3fa4f7da7a2dca9923188eb.png';
 
   return (
     <div
@@ -31,6 +33,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }
             src={hovered ? secondaryImg : primaryImg}
             alt={product.name}
             referrerPolicy="no-referrer"
+            onError={(e) => {
+              const target = e.currentTarget;
+              if (target.src !== fallbackImg) target.src = fallbackImg;
+            }}
             className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
         </Link>

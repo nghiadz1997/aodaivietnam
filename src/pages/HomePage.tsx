@@ -226,6 +226,12 @@ export const HomePage: React.FC = () => {
                 src={cat.image}
                 alt={cat.name}
                 referrerPolicy="no-referrer"
+                onError={(e) => {
+                  const target = e.currentTarget;
+                  const fb =
+                    'https://cdn.hstatic.net/products/1000136076/ad_van_suong_hong_ung_1_7cb33e8cd3fa4f7da7a2dca9923188eb.png';
+                  if (target.src !== fb) target.src = fb;
+                }}
                 className="h-full w-full object-cover opacity-85 transition-transform duration-700 group-hover:scale-110"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#1F110B] via-transparent to-transparent" />
