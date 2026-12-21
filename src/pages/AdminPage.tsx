@@ -27,6 +27,7 @@ import {
 } from 'recharts';
 import { useStore } from '../context/StoreContext';
 import { formatDateVN, formatVND, normalizeImageUrl, compressImageFile } from '../utils/format';
+import { SEED_CATEGORIES } from '../data/seedData';
 import type { CategorySlug, OrderStatus, Product } from '../types';
 
 const REVENUE_DATA = [
@@ -924,11 +925,11 @@ export const AdminPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => {
-                  categories.forEach((c) => updateCategoryImage(c.id, c.image));
+                  SEED_CATEGORIES.forEach((c) => updateCategoryImage(c.id, c.image));
                 }}
                 className="rounded-full bg-[#2A1810] px-4 py-1.5 text-xs font-bold text-[#D4AF37]"
               >
-                Đồng bộ Bộ Sưu Tập lên Cloud
+                Đồng bộ Bộ Sưu Tập chuẩn lên Cloud
               </button>
             </div>
             <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
