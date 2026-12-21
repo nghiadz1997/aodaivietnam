@@ -418,7 +418,16 @@ export const AdminPage: React.FC = () => {
       {/* PRODUCTS TAB */}
       {tab === 'products' && (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-8">
-          <div className="mb-4 flex justify-end">
+          <div className="mb-4 flex flex-wrap justify-end gap-2">
+            <button
+              onClick={() => {
+                products.forEach((p) => updateProduct(p.id, {}));
+                showToast(`Đã đồng bộ ${products.length} sản phẩm lên Firebase Cloud!`, 'success');
+              }}
+              className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37] bg-[#2A1810] px-5 py-2.5 text-xs font-bold text-[#D4AF37] hover:bg-black"
+            >
+              <Database className="h-4 w-4" /> Đồng bộ tất cả lên Cloud
+            </button>
             <button
               onClick={() => setShowAddProduct(!showAddProduct)}
               className="inline-flex items-center gap-2 rounded-full bg-[#A50021] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#D71920]"
