@@ -32,6 +32,7 @@ export const Header: React.FC = () => {
     { label: 'Áo dài nữ', to: '/shop?cat=ao-dai-nu' },
     { label: 'Áo dài nam', to: '/shop?cat=ao-dai-nam' },
     { label: 'Áo dài gia đình', to: '/shop?cat=ao-dai-gia-dinh' },
+    { label: 'Thuê áo dài', to: '/rental' },
     { label: 'Ưu đãi', to: '/shop?promo=true' },
     { label: 'Liên hệ', to: '/contact' },
   ];

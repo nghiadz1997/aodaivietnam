@@ -15,6 +15,7 @@ import { CartPage } from './pages/CartPage';
 import { CheckoutPage } from './pages/CheckoutPage';
 import { AccountPage } from './pages/AccountPage';
 import { AdminPage } from './pages/AdminPage';
+import { RentalPage } from './pages/RentalPage';
 import {
   AboutPage,
   ContactPage,
@@ -53,6 +54,7 @@ export function App() {
               <Route path="/checkout" element={<CheckoutPage />} />
               <Route path="/account" element={<AccountPage />} />
               <Route path="/admin" element={<AdminPage />} />
+              <Route path="/rental" element={<RentalPage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/size-guide" element={<SizeGuidePage />} />
