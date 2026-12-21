@@ -143,9 +143,7 @@ function saveJSON<T>(key: string, value: T): void {
 }
 
 export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [dataMode, setDataModeState] = useState<DataMode>(() =>
-    loadJSON<DataMode>(STORAGE_KEYS.MODE, 'demo')
-  );
+  const [dataMode, setDataModeState] = useState<DataMode>('firebase');
   const [products, setProducts] = useState<Product[]>(() =>
     loadJSON<Product[]>(STORAGE_KEYS.PRODUCTS, SEED_PRODUCTS)
   );
