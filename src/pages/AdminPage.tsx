@@ -27,7 +27,7 @@ import {
 } from 'recharts';
 import { useStore } from '../context/StoreContext';
 import { formatDateVN, formatVND, normalizeImageUrl, compressImageFile } from '../utils/format';
-import { SEED_CATEGORIES } from '../data/seedData';
+import { SEED_CATEGORIES, SEED_PRODUCTS } from '../data/seedData';
 import type { CategorySlug, OrderStatus, Product } from '../types';
 
 const REVENUE_DATA = [
@@ -422,8 +422,8 @@ export const AdminPage: React.FC = () => {
           <div className="mb-4 flex flex-wrap justify-end gap-2">
             <button
               onClick={() => {
-                products.forEach((p) => updateProduct(p.id, {}));
-                showToast(`Đã đồng bộ ${products.length} sản phẩm lên Firebase Cloud!`, 'success');
+                SEED_PRODUCTS.forEach((p) => updateProduct(p.id, p));
+                showToast(`Đã đồng bộ ${SEED_PRODUCTS.length} sản phẩm chuẩn lên Firebase Cloud!`, 'success');
               }}
               className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37] bg-[#2A1810] px-5 py-2.5 text-xs font-bold text-[#D4AF37] hover:bg-black"
             >
