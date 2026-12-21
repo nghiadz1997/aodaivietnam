@@ -6,14 +6,14 @@ export const SEED_CATEGORIES: Category[] = [
     slug: 'ao-dai-nu',
     name: 'Áo dài nữ',
     description: 'Thiết kế tôn dáng truyền thống, thêu tay tinh xảo trên nền lụa tơ tằm và gấm cao cấp.',
-    image: 'https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=900&q=80',
+    image: 'https://cdn.hstatic.net/products/1000136076/ad_van_suong_hong_ung_1_7cb33e8cd3fa4f7da7a2dca9923188eb.png',
   },
   {
     id: 'cat-2',
     slug: 'ao-dai-nam',
     name: 'Áo dài nam',
     description: 'Phom dáng đứng đắn, lịch lãm với họa tiết rồng phượng và gấm dệt nổi sang trọng.',
-    image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=80',
+    image: 'https://product.hstatic.net/200000456167/product/dinh_01_-_1_-_ao_dai_bach_minh_b7f649a5791b448bb2c061953d34bcd0.jpg',
   },
   {
     id: 'cat-3',
@@ -27,7 +27,7 @@ export const SEED_CATEGORIES: Category[] = [
     slug: 'ao-dai-cach-tan',
     name: 'Áo dài cách tân',
     description: 'Hơi thở hiện đại kết hợp nét duyên dáng cổ truyền, trẻ trung và năng động.',
-    image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80',
+    image: 'https://cdn.hstatic.net/products/1000136076/ad_van_kieu_hong_dao_1_e13f6c0d0b98482ea945ca3ef2f0f669.png',
   },
   {
     id: 'cat-5',
