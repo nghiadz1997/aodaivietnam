@@ -9,7 +9,6 @@ import {
   Plus,
   Trash2,
   Database,
-  RotateCcw,
   Upload,
   Pencil,
   ShieldCheck,
@@ -65,7 +64,6 @@ export const AdminPage: React.FC = () => {
     updateBanner,
     updateCategoryImage,
     updateLookbookImage,
-    resetDemoData,
     showToast,
   } = useStore();
 
@@ -329,12 +327,6 @@ export const AdminPage: React.FC = () => {
               Đổi
             </button>
           </div>
-          <button
-            onClick={resetDemoData}
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/25 px-4 py-2 text-xs font-medium hover:bg-white/10"
-          >
-            <RotateCcw className="h-3.5 w-3.5" /> Reset Demo
-          </button>
           <button
             onClick={logout}
             className="rounded-full bg-[#A50021] px-4 py-2 text-xs font-semibold text-white hover:bg-[#D71920]"
