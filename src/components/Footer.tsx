@@ -16,7 +16,7 @@ export const Footer: React.FC = () => {
               Diện Áo Dài – Đón Xuân Sang
             </p>
             <p className="mt-4 text-sm leading-relaxed text-[#FFF8EE]/75">
-              Thương hiệu áo dài thời trang Tết cao cấp, tôn vinh nét đẹp di sản Việt Nam qua từng đường kim mũi chỉ và chất liệu lụa gấm thượng hạng.
+              Thương hiệu áo dài thời trang cao cấp, tôn vinh nét đẹp di sản Việt Nam qua từng đường kim mũi chỉ và chất liệu lụa gấm thượng hạng.
             </p>
           </div>
 
