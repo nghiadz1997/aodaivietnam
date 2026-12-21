@@ -75,6 +75,7 @@ export const HomePage: React.FC = () => {
             key={heroSlides[slideIndex]}
             src={heroSlides[slideIndex]}
             alt="NOVA ÁO DÀI Tết 2027"
+            referrerPolicy="no-referrer"
             initial={{ opacity: 0, scale: 1.05 }}
             animate={{ opacity: 0.6, scale: 1 }}
             exit={{ opacity: 0 }}
@@ -224,7 +225,7 @@ export const HomePage: React.FC = () => {
               <img
                 src={cat.image}
                 alt={cat.name}
-                loading="lazy"
+                referrerPolicy="no-referrer"
                 className="h-full w-full object-cover opacity-85 transition-transform duration-700 group-hover:scale-110"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#1F110B] via-transparent to-transparent" />

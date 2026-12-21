@@ -30,7 +30,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }
           <img
             src={hovered ? secondaryImg : primaryImg}
             alt={product.name}
-            loading="lazy"
             referrerPolicy="no-referrer"
             className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
