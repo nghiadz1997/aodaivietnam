@@ -35,7 +35,7 @@ export const ContactPage: React.FC = () => {
             <div>
               <p className="font-bold">Flagship Store</p>
               <p className="text-sm text-[#6B5344]">
-                88 Đồng Khởi, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh
+                47 Cao Lỗ, Phường Chánh Hưng, Thành phố Hồ Chí Minh
               </p>
             </div>
           </div>
