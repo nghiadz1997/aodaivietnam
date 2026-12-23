@@ -38,7 +38,7 @@ export const Header: React.FC = () => {
   ];
 
   return (
-    <header className="sticky top-0 z-30 w-full">
+    <header className="sticky top-0 z-40 w-full">
       {/* Announcement Bar */}
       <div className="bg-gradient-to-r from-[#A50021] via-[#D71920] to-[#A50021] px-4 py-2 text-center text-xs font-semibold tracking-[0.18em] text-[#FFF8EE]">
         <span>XUÂN 2027 – ƯU ĐÃI ĐÓN TẾT GIẢM ĐẾN 30%</span>
