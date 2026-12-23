@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { SlidersHorizontal, Search, X } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
@@ -15,6 +15,12 @@ export const ShopPage: React.FC = () => {
 
   const [selectedCat, setSelectedCat] = useState(initialCat);
   const [searchText, setSearchText] = useState(initialQ);
+
+  useEffect(() => {
+    setSelectedCat(searchParams.get('cat') || 'all');
+    setSearchText(searchParams.get('q') || '');
+    setPage(1);
+  }, [searchParams]);
   const [maxPrice, setMaxPrice] = useState<number>(8000000);
   const [selectedColor, setSelectedColor] = useState<string>('all');
   const [selectedSize, setSelectedSize] = useState<string>('all');
