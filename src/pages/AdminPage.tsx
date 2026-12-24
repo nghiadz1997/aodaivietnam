@@ -510,13 +510,34 @@ export const AdminPage: React.FC = () => {
                     className="flex-1 rounded-xl border border-[#D4AF37]/40 px-4 py-2 text-sm"
                   />
                 </div>
-                <textarea
-                  rows={2}
-                  value={pExtraImages}
-                  onChange={(e) => setPExtraImages(e.target.value)}
-                  placeholder="Thêm 2-4 link ảnh phụ (mỗi link 1 dòng hoặc cách nhau dấu phẩy, hỗ trợ link Google Drive)..."
-                  className="rounded-xl border border-[#D4AF37]/40 px-4 py-2 text-xs sm:col-span-2"
-                />
+                <div className="space-y-2 sm:col-span-2">
+                  <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#D4AF37]/60 bg-[#FFF8EE] px-4 py-2 text-xs font-semibold text-[#A50021] hover:bg-[#F5EBD9]">
+                    <Upload className="h-4 w-4" />
+                    <span>Chọn 2–4 ảnh phụ từ máy (tự nén lưu Cloud)</span>
+                    <input
+                      type="file"
+                      multiple
+                      accept="image/*"
+                      className="hidden"
+                      onChange={async (e) => {
+                        const files = Array.from(e.target.files || []).slice(0, 4);
+                        if (files.length === 0) return;
+                        const compressed = await Promise.all(
+                          files.map((f) => compressImageFile(f, 700, 0.7))
+                        );
+                        setPExtraImages(compressed.join('\n'));
+                        showToast(`Đã tải ${compressed.length} ảnh phụ!`, 'success');
+                      }}
+                    />
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={pExtraImages}
+                    onChange={(e) => setPExtraImages(e.target.value)}
+                    placeholder="Hoặc dán 2-4 link ảnh phụ (tùy chọn)..."
+                    className="w-full rounded-xl border border-[#D4AF37]/40 px-4 py-2 text-xs"
+                  />
+                </div>
 
                 <button
                   type="submit"
@@ -701,14 +722,35 @@ export const AdminPage: React.FC = () => {
                 </div>
                 <div>
                   <label className="text-xs font-semibold">
-                    Ảnh phụ (2–4 link Google Drive hoặc URL, mỗi link 1 dòng)
+                    Ảnh phụ (chọn nhiều ảnh từ máy hoặc dán URL)
                   </label>
+                  <div className="mt-1 mb-1.5">
+                    <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#D4AF37]/50 bg-[#FFF8EE] px-3 py-1.5 text-xs font-semibold text-[#A50021]">
+                      <Upload className="h-3.5 w-3.5" />
+                      <span>Chọn 2–4 ảnh phụ từ máy</span>
+                      <input
+                        type="file"
+                        multiple
+                        accept="image/*"
+                        className="hidden"
+                        onChange={async (e) => {
+                          const files = Array.from(e.target.files || []).slice(0, 4);
+                          if (files.length === 0) return;
+                          const compressed = await Promise.all(
+                            files.map((f) => compressImageFile(f, 700, 0.7))
+                          );
+                          setEditExtraImages(compressed.join('\n'));
+                          showToast(`Đã tải ${compressed.length} ảnh phụ!`, 'success');
+                        }}
+                      />
+                    </label>
+                  </div>
                   <textarea
-                    rows={3}
+                    rows={2}
                     value={editExtraImages}
                     onChange={(e) => setEditExtraImages(e.target.value)}
-                    placeholder="https://drive.google.com/file/d/..."
-                    className="mt-1 w-full rounded-xl border border-[#D4AF37]/40 px-3 py-2 text-xs"
+                    placeholder="Dữ liệu ảnh phụ..."
+                    className="w-full rounded-xl border border-[#D4AF37]/40 px-3 py-2 text-xs"
                   />
                 </div>
               </div>
