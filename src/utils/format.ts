@@ -30,14 +30,18 @@ export function normalizeImageUrl(url: string): string {
   const trimmed = url.trim();
   if (!trimmed) return '';
 
-  // Match any Google Drive link format and convert to direct Googleusercontent CDN URL
+  // Match any Google Drive link format and convert to official Drive thumbnail endpoint (works cross-platform)
   const fileMatch = trimmed.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
   if (fileMatch && fileMatch[1]) {
-    return `https://lh3.googleusercontent.com/d/${fileMatch[1]}=w1200`;
+    return `https://drive.google.com/thumbnail?id=${fileMatch[1]}&sz=w1000`;
   }
   const idMatch = trimmed.match(/drive\.google\.com\/(?:open|uc|thumbnail)\?[^#]*\bid=([a-zA-Z0-9_-]+)/);
   if (idMatch && idMatch[1]) {
-    return `https://lh3.googleusercontent.com/d/${idMatch[1]}=w1200`;
+    return `https://drive.google.com/thumbnail?id=${idMatch[1]}&sz=w1000`;
+  }
+  const lh3Match = trimmed.match(/lh3\.googleusercontent\.com\/d\/([a-zA-Z0-9_-]+)/);
+  if (lh3Match && lh3Match[1]) {
+    return `https://drive.google.com/thumbnail?id=${lh3Match[1]}&sz=w1000`;
   }
   return trimmed;
 }
