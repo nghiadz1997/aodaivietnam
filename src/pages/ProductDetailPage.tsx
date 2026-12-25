@@ -12,7 +12,7 @@ import {
   Plus,
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
-import { formatVND } from '../utils/format';
+import { formatVND, normalizeImageUrl } from '../utils/format';
 import { ProductCard } from '../components/ProductCard';
 
 export const ProductDetailPage: React.FC = () => {
@@ -73,7 +73,7 @@ export const ProductDetailPage: React.FC = () => {
         <div className="space-y-4">
           <div className="group relative aspect-[3/4] overflow-hidden rounded-2xl border border-[#D4AF37]/30 bg-[#F5EBD9]">
             <img
-              src={product.images[selectedImage] || product.images[0]}
+              src={normalizeImageUrl(product.images[selectedImage] || product.images[0] || '')}
               alt={product.name}
               referrerPolicy="no-referrer"
               className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"

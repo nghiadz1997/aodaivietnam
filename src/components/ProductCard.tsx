@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Eye, Heart, ShoppingBag, Star } from 'lucide-react';
 import type { Product } from '../types';
-import { formatVND } from '../utils/format';
+import { formatVND, normalizeImageUrl } from '../utils/format';
 import { useStore } from '../context/StoreContext';
 
 interface ProductCardProps {
@@ -15,8 +15,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }
   const [hovered, setHovered] = useState(false);
   const isWishlisted = wishlist.includes(product.id);
 
-  const primaryImg = product.images[0];
-  const secondaryImg = product.images[1] || product.images[0];
+  const primaryImg = normalizeImageUrl(product.images[0] || '');
+  const secondaryImg = normalizeImageUrl(product.images[1] || product.images[0] || '');
   const fallbackImg =
     'https://cdn.hstatic.net/products/1000136076/ad_van_suong_hong_ung_1_7cb33e8cd3fa4f7da7a2dca9923188eb.png';
 
