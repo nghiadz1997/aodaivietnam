@@ -24,7 +24,7 @@ export const ShopPage: React.FC = () => {
   const [maxPrice, setMaxPrice] = useState<number>(8000000);
   const [selectedColor, setSelectedColor] = useState<string>('all');
   const [selectedSize, setSelectedSize] = useState<string>('all');
-  const [sortBy, setSortBy] = useState<string>('featured');
+  const [sortBy, setSortBy] = useState<string>('newest');
   const [page, setPage] = useState(1);
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
 
