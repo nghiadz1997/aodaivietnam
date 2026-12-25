@@ -28,10 +28,11 @@ export const Header: React.FC = () => {
 
   const navLinks = [
     { label: 'Trang chủ', to: '/' },
-    { label: 'Bộ sưu tập', to: '/shop' },
-    { label: 'Áo dài Tết', to: '/shop?promo=true' },
+    { label: 'Tất cả danh mục', to: '/shop' },
     { label: 'Áo dài nữ', to: '/shop?cat=ao-dai-nu' },
     { label: 'Áo dài nam', to: '/shop?cat=ao-dai-nam' },
+    { label: 'Áo dài cách tân', to: '/shop?cat=ao-dai-cach-tan' },
+    { label: 'Áo dài trẻ em', to: '/shop?cat=ao-dai-tre-em' },
     { label: 'Áo dài gia đình', to: '/shop?cat=ao-dai-gia-dinh' },
     { label: 'Thuê áo dài', to: '/rental' },
     { label: 'Liên hệ', to: '/contact' },
