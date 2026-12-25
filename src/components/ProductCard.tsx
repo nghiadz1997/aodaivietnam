@@ -45,6 +45,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }
             referrerPolicy="no-referrer"
             onError={(e) => {
               const target = e.currentTarget;
+              const match = target.src.match(/drive\.google\.com\/thumbnail\?id=([a-zA-Z0-9_-]+)/);
+              if (match && match[1]) {
+                target.src = `https://lh3.googleusercontent.com/d/${match[1]}=w1000`;
+                return;
+              }
               if (target.src !== fallbackImg) target.src = fallbackImg;
             }}
             className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
