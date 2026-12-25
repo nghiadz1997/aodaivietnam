@@ -17,8 +17,18 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }
 
   const primaryImg = normalizeImageUrl(product.images[0] || '');
   const secondaryImg = normalizeImageUrl(product.images[1] || product.images[0] || '');
-  const fallbackImg =
-    'https://cdn.hstatic.net/products/1000136076/ad_van_suong_hong_ung_1_7cb33e8cd3fa4f7da7a2dca9923188eb.png';
+  const FALLBACK_IMAGES = [
+    'https://cdn.hstatic.net/products/1000136076/ad_van_suong_hong_ung_1_7cb33e8cd3fa4f7da7a2dca9923188eb.png',
+    'https://cdn.hstatic.net/products/1000136076/ad_van_suong_vang_1_c23e56cf3c5a4eb6af90e2133a9a2f3a.png',
+    'https://cdn.hstatic.net/products/1000136076/ad_van_hoa_do_1_ad7e52e35c994669bda3b32a5e6f38b7.png',
+    'https://cdn.hstatic.net/products/1000136076/ad_van_kieu_hong_dao_1_e13f6c0d0b98482ea945ca3ef2f0f669.png',
+    'https://cdn.hstatic.net/products/1000136076/ad_van_kieu_trang_kem_1_bcc4a40685b14690b86c1bc60999a4d0.png',
+    'https://cdn.hstatic.net/products/1000136076/ad_van_dinh_kem_hoa_nhieu_mau_1_90ced1f8dcb04582a0137d8defb9648a.png',
+    'https://cdn.hstatic.net/products/1000136076/ad_van_suong_xanh_ngoc_nhat_1_b29b7d2caad4479385a0f834e1088989.png',
+    'https://cdn.hstatic.net/products/1000136076/ad_van_hoa_tim_1_f16dfdb398ff4e3bbe4727c64b4d4a37.png',
+  ];
+  const hash = product.id.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+  const fallbackImg = FALLBACK_IMAGES[hash % FALLBACK_IMAGES.length];
 
   return (
     <div
