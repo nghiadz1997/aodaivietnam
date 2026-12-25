@@ -52,17 +52,17 @@ export const TetEffects: React.FC = () => {
     const petals: Petal[] = Array.from({ length: petalCount }, (_, i) => {
       const r = i % 10;
       const type: Petal['type'] =
-        r < 3 ? 'peach' : r < 6 ? 'apricot' : r < 9 ? 'snow' : 'sparkle';
+        r < 4 ? 'peach' : r < 8 ? 'apricot' : 'sparkle';
       return {
         x: Math.random() * width,
         y: Math.random() * height,
         vx: (Math.random() - 0.5) * 0.7,
-        vy: type === 'snow' ? 0.65 + Math.random() * 0.85 : 0.8 + Math.random() * 1.1,
-        size: type === 'snow' ? 2.5 + Math.random() * 2.5 : 6 + Math.random() * 7,
+        vy: 0.8 + Math.random() * 1.1,
+        size: 6 + Math.random() * 7,
         rotation: Math.random() * Math.PI * 2,
         vRot: (Math.random() - 0.5) * 0.03,
         type,
-        opacity: type === 'snow' ? 0.7 + Math.random() * 0.3 : 0.55 + Math.random() * 0.4,
+        opacity: 0.55 + Math.random() * 0.4,
       };
     });
 
@@ -95,10 +95,10 @@ export const TetEffects: React.FC = () => {
     window.addEventListener('nova-firework', handleTriggerFirework);
 
     const fireworkInterval = window.setInterval(() => {
-      if (Math.random() < 0.35) {
+      if (Math.random() < 0.55) {
         spawnFirework();
       }
-    }, 14000);
+    }, 7000);
 
     const drawPetal = (p: Petal) => {
       ctx.save();

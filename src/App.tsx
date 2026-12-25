@@ -7,7 +7,6 @@ import { TetEffects } from './components/TetEffects';
 import { TetPopup } from './components/TetPopup';
 import { ToastContainer } from './components/ToastContainer';
 import { ChristmasGreeting } from './components/ChristmasGreeting';
-import { AnonyVietSnow } from './components/AnonyVietSnow';
 import { HomePage } from './pages/HomePage';
 import { ShopPage } from './pages/ShopPage';
 import { ProductDetailPage } from './pages/ProductDetailPage';
@@ -40,7 +39,6 @@ export function App() {
         <ScrollToTop />
         <div className="flex min-h-screen flex-col bg-[#FFF8EE] text-[#2A1810]">
           <TetEffects />
-          <AnonyVietSnow />
           <TetPopup />
           <ChristmasGreeting />
           <ToastContainer />
