@@ -29,9 +29,18 @@ export const ProductDetailPage: React.FC = () => {
   const [momSize, setMomSize] = useState('M');
   const [boySize, setBoySize] = useState('4-5T');
   const [girlSize, setGirlSize] = useState('Không chọn');
+  const [familyOption, setFamilyOption] = useState<'combo' | 'single'>('combo');
   const isFamily = product.category === 'ao-dai-gia-dinh';
+  const effectivePrice =
+    isFamily && familyOption === 'single'
+      ? Math.round(product.salePrice * 0.45)
+      : product.salePrice;
   const effectiveSize = isFamily
-    ? `Bố: ${dadSize} | Mẹ: ${momSize}${boySize !== 'Không chọn' ? ` | Bé trai: ${boySize}` : ''}${girlSize !== 'Không chọn' ? ` | Bé gái: ${girlSize}` : ''}`
+    ? `${familyOption === 'single' ? 'Mua lẻ 1 bộ' : 'Combo Gia Đình'} (${
+        familyOption === 'single'
+          ? `Bố: ${dadSize}`
+          : `Bố: ${dadSize} | Mẹ: ${momSize}${boySize !== 'Không chọn' ? ` | Bé trai: ${boySize}` : ''}${girlSize !== 'Không chọn' ? ` | Bé gái: ${girlSize}` : ''}`
+      })`
     : selectedSize;
   const [quantity, setQuantity] = useState(1);
   const [showSizeGuide, setShowSizeGuide] = useState(false);
@@ -45,7 +54,7 @@ export const ProductDetailPage: React.FC = () => {
     .slice(0, 4);
 
   const handleBuyNow = () => {
-    addToCart(product, selectedColor, effectiveSize, quantity);
+    addToCart({ ...product, salePrice: effectivePrice }, selectedColor, effectiveSize, quantity);
     navigate('/checkout');
   };
 
@@ -126,7 +135,7 @@ export const ProductDetailPage: React.FC = () => {
 
           <div className="mt-5 flex items-baseline gap-4">
             <span className="text-3xl font-bold text-[#A50021]">
-              {formatVND(product.salePrice)}
+              {formatVND(effectivePrice)}
             </span>
             {product.originalPrice > product.salePrice && (
               <>
@@ -185,7 +194,32 @@ export const ProductDetailPage: React.FC = () => {
             </div>
 
             {isFamily ? (
-              <div className="mt-3 grid grid-cols-2 gap-3 rounded-xl border border-[#D4AF37]/30 bg-white p-3.5 text-xs">
+              <div className="mt-3 space-y-3">
+                <div className="grid grid-cols-2 gap-2 text-xs">
+                  <button
+                    type="button"
+                    onClick={() => setFamilyOption('single')}
+                    className={`rounded-xl border px-3 py-2 font-semibold transition ${
+                      familyOption === 'single'
+                        ? 'border-[#A50021] bg-[#A50021] text-white'
+                        : 'border-[#D4AF37]/40 bg-white text-[#2A1810]'
+                    }`}
+                  >
+                    Mua lẻ 1 bộ ({formatVND(Math.round(product.salePrice * 0.45))})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setFamilyOption('combo')}
+                    className={`rounded-xl border px-3 py-2 font-semibold transition ${
+                      familyOption === 'combo'
+                        ? 'border-[#A50021] bg-[#A50021] text-white'
+                        : 'border-[#D4AF37]/40 bg-white text-[#2A1810]'
+                    }`}
+                  >
+                    Combo Gia Đình ({formatVND(product.salePrice)})
+                  </button>
+                </div>
+                <div className="grid grid-cols-2 gap-3 rounded-xl border border-[#D4AF37]/30 bg-white p-3.5 text-xs">
                 <div>
                   <label className="font-semibold text-[#2A1810]">Size Bố</label>
                   <select
@@ -235,6 +269,7 @@ export const ProductDetailPage: React.FC = () => {
                   </select>
                 </div>
               </div>
+              </div>
             ) : (
               <div className="mt-2 flex flex-wrap gap-2">
                 {product.sizes.map((s) => (
@@ -281,7 +316,14 @@ export const ProductDetailPage: React.FC = () => {
             </div>
 
             <button
-              onClick={() => addToCart(product, selectedColor, effectiveSize, quantity)}
+              onClick={() =>
+                addToCart(
+                  { ...product, salePrice: effectivePrice },
+                  selectedColor,
+                  effectiveSize,
+                  quantity
+                )
+              }
               disabled={product.stock <= 0}
               className="flex flex-1 items-center justify-center gap-2 rounded-full bg-[#A50021] px-6 py-3.5 text-sm font-bold text-white shadow-lg transition hover:bg-[#D71920] disabled:bg-gray-400"
             >
