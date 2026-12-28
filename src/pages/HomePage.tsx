@@ -117,41 +117,6 @@ export const HomePage: React.FC = () => {
           ))}
         </div>
 
-        {/* Swaying Luxury Lanterns Left & Right */}
-        <div className="pointer-events-none absolute left-4 top-0 z-20 hidden animate-lantern md:block lg:left-14">
-          <div className="mx-auto h-16 w-0.5 bg-gradient-to-b from-[#D4AF37] to-[#F3E5AB]" />
-          <div className="mx-auto h-2.5 w-8 rounded-t-md border border-[#D4AF37] bg-[#2A1810]" />
-          <div className="relative flex h-24 w-16 flex-col items-center justify-center rounded-full border-2 border-[#D4AF37] bg-gradient-to-b from-[#D71920] via-[#A50021] to-[#7A0018] shadow-[0_0_35px_rgba(212,175,55,0.65)]">
-            <div className="absolute inset-1.5 rounded-full border border-[#D4AF37]/45" />
-            <span className="font-serif text-sm font-bold tracking-widest text-[#F3E5AB] drop-shadow">
-              XUÂN
-            </span>
-          </div>
-          <div className="mx-auto h-2 w-8 rounded-b-md border border-[#D4AF37] bg-[#2A1810]" />
-          <div className="mx-auto flex justify-center gap-1 pt-0.5">
-            <span className="h-10 w-0.5 bg-gradient-to-b from-[#D4AF37] to-transparent" />
-            <span className="h-12 w-0.5 bg-gradient-to-b from-[#F3E5AB] to-transparent" />
-            <span className="h-10 w-0.5 bg-gradient-to-b from-[#D4AF37] to-transparent" />
-          </div>
-        </div>
-
-        <div className="pointer-events-none absolute right-4 top-0 z-20 hidden animate-lantern-delay md:block lg:right-14">
-          <div className="mx-auto h-16 w-0.5 bg-gradient-to-b from-[#D4AF37] to-[#F3E5AB]" />
-          <div className="mx-auto h-2.5 w-8 rounded-t-md border border-[#D4AF37] bg-[#2A1810]" />
-          <div className="relative flex h-24 w-16 flex-col items-center justify-center rounded-full border-2 border-[#D4AF37] bg-gradient-to-b from-[#D71920] via-[#A50021] to-[#7A0018] shadow-[0_0_35px_rgba(212,175,55,0.65)]">
-            <div className="absolute inset-1.5 rounded-full border border-[#D4AF37]/45" />
-            <span className="font-serif text-sm font-bold tracking-widest text-[#F3E5AB] drop-shadow">
-              2027
-            </span>
-          </div>
-          <div className="mx-auto h-2 w-8 rounded-b-md border border-[#D4AF37] bg-[#2A1810]" />
-          <div className="mx-auto flex justify-center gap-1 pt-0.5">
-            <span className="h-10 w-0.5 bg-gradient-to-b from-[#D4AF37] to-transparent" />
-            <span className="h-12 w-0.5 bg-gradient-to-b from-[#F3E5AB] to-transparent" />
-            <span className="h-10 w-0.5 bg-gradient-to-b from-[#D4AF37] to-transparent" />
-          </div>
-        </div>
-
         <div className="relative z-10 mx-auto max-w-4xl px-4 py-20 text-center">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
