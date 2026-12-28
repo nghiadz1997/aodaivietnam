@@ -95,10 +95,11 @@ export const TetEffects: React.FC = () => {
     window.addEventListener('nova-firework', handleTriggerFirework);
 
     const fireworkInterval = window.setInterval(() => {
-      if (Math.random() < 0.55) {
-        spawnFirework();
+      spawnFirework();
+      if (Math.random() < 0.6) {
+        setTimeout(() => spawnFirework(), 350);
       }
-    }, 7000);
+    }, 2000);
 
     const drawPetal = (p: Petal) => {
       ctx.save();
@@ -181,10 +182,27 @@ export const TetEffects: React.FC = () => {
   if (!effectsEnabled) return null;
 
   return (
-    <canvas
-      ref={canvasRef}
-      className="pointer-events-none fixed inset-0 z-40"
-      aria-hidden="true"
-    />
+    <>
+      <canvas
+        ref={canvasRef}
+        className="pointer-events-none fixed inset-0 z-40"
+        aria-hidden="true"
+      />
+      <img
+        src="https://anonyviet.com/resource/tet/banner_left.png"
+        alt=""
+        className="pointer-events-none fixed left-0 top-0 z-30 hidden w-24 sm:block md:w-32 lg:w-auto"
+      />
+      <img
+        src="https://anonyviet.com/resource/tet/banner_right.png"
+        alt=""
+        className="pointer-events-none fixed right-0 top-0 z-30 hidden w-24 sm:block md:w-32 lg:w-auto"
+      />
+      <img
+        src="https://anonyviet.com/resource/tet/banner_header.png"
+        alt=""
+        className="pointer-events-none fixed bottom-4 left-4 z-30 hidden w-24 md:block lg:w-auto"
+      />
+    </>
   );
 };
