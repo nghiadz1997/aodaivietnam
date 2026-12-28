@@ -56,6 +56,7 @@ export const RentalPage: React.FC = () => {
   const [customerName, setCustomerName] = useState('');
   const [phone, setPhone] = useState('');
   const [note, setNote] = useState('');
+  const [paymentMethod, setPaymentMethod] = useState<'COD' | 'BANK_TRANSFER'>('BANK_TRANSFER');
   const [confirmed, setConfirmed] = useState<RentalBooking | null>(null);
 
   const selectedPackage =
@@ -287,6 +288,48 @@ export const RentalPage: React.FC = () => {
                     placeholder="Chiều cao, cân nặng hoặc yêu cầu mấn đội đầu..."
                     className="mt-1 w-full rounded-xl border border-[#D4AF37]/40 px-4 py-2 text-sm"
                   />
+                </div>
+                <div className="sm:col-span-2">
+                  <label className="text-xs font-semibold">Phương thức thanh toán</label>
+                  <div className="mt-1.5 grid grid-cols-2 gap-2 text-xs">
+                    <button
+                      type="button"
+                      onClick={() => setPaymentMethod('BANK_TRANSFER')}
+                      className={`rounded-xl border px-3 py-2 font-semibold transition ${
+                        paymentMethod === 'BANK_TRANSFER'
+                          ? 'border-[#A50021] bg-[#FFF8EE] text-[#A50021]'
+                          : 'border-[#D4AF37]/30'
+                      }`}
+                    >
+                      Chuyển khoản QR MBBank
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setPaymentMethod('COD')}
+                      className={`rounded-xl border px-3 py-2 font-semibold transition ${
+                        paymentMethod === 'COD'
+                          ? 'border-[#A50021] bg-[#FFF8EE] text-[#A50021]'
+                          : 'border-[#D4AF37]/30'
+                      }`}
+                    >
+                      Thanh toán tại cửa hàng
+                    </button>
+                  </div>
+                  {paymentMethod === 'BANK_TRANSFER' && (
+                    <div className="mt-3 flex flex-col items-center gap-4 rounded-xl border border-[#D4AF37]/50 bg-[#FFF8EE] p-4 sm:flex-row">
+                      <img
+                        src={`https://img.vietqr.io/image/MB-098999999-compact2.png?amount=${selectedPackage.price}&addInfo=THUEAODAI&accountName=LE%20THANH%20NHAN`}
+                        alt="QR Thanh Toán Thuê Áo Dài MBBank"
+                        className="h-36 w-36 rounded-lg border border-[#D4AF37]/40 bg-white p-1"
+                      />
+                      <div className="space-y-1 text-xs text-[#2A1810]">
+                        <p className="font-bold text-[#A50021]">MBBank • STK: 098999999</p>
+                        <p>Chủ tài khoản: <strong>LE THANH NHAN</strong></p>
+                        <p>Số tiền: <strong className="text-[#A50021]">{formatVND(selectedPackage.price)}</strong></p>
+                        <p className="text-[#6B5344]">Nội dung: <strong>THUEAODAI {phone || 'NOVA27'}</strong></p>
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
               <button
