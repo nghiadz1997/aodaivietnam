@@ -91,6 +91,7 @@ export const AdminPage: React.FC = () => {
 
   // Edit Product State
   const [editName, setEditName] = useState('');
+  const [editCategory, setEditCategory] = useState<CategorySlug>('ao-dai-nu');
   const [editOrigPrice, setEditOrigPrice] = useState(0);
   const [editSalePrice, setEditSalePrice] = useState(0);
   const [editStock, setEditStock] = useState(0);
@@ -245,6 +246,7 @@ export const AdminPage: React.FC = () => {
   const openEditModal = (p: Product) => {
     setEditingProduct(p);
     setEditName(p.name);
+    setEditCategory(p.category);
     setEditOrigPrice(p.originalPrice);
     setEditSalePrice(p.salePrice);
     setEditStock(p.stock);
@@ -271,8 +273,18 @@ export const AdminPage: React.FC = () => {
       .filter(Boolean)
       .slice(0, 5);
 
+    const catNames: Record<CategorySlug, string> = {
+      'ao-dai-nu': 'Áo dài nữ',
+      'ao-dai-nam': 'Áo dài nam',
+      'ao-dai-gia-dinh': 'Áo dài gia đình',
+      'ao-dai-cach-tan': 'Áo dài cách tân',
+      'ao-dai-tre-em': 'Áo dài trẻ em',
+    };
+
     updateProduct(editingProduct.id, {
       name: editName,
+      category: editCategory,
+      categoryName: catNames[editCategory],
       originalPrice: editOrigPrice,
       salePrice: editSalePrice,
       discountPercent,
@@ -670,6 +682,20 @@ export const AdminPage: React.FC = () => {
                     onChange={(e) => setEditName(e.target.value)}
                     className="mt-1 w-full rounded-xl border border-[#D4AF37]/40 px-3 py-2 text-sm"
                   />
+                </div>
+                <div>
+                  <label className="text-xs font-semibold">Danh mục</label>
+                  <select
+                    value={editCategory}
+                    onChange={(e) => setEditCategory(e.target.value as CategorySlug)}
+                    className="mt-1 w-full rounded-xl border border-[#D4AF37]/40 px-3 py-2 text-sm"
+                  >
+                    <option value="ao-dai-nu">Áo dài nữ</option>
+                    <option value="ao-dai-nam">Áo dài nam</option>
+                    <option value="ao-dai-gia-dinh">Áo dài gia đình</option>
+                    <option value="ao-dai-cach-tan">Áo dài cách tân</option>
+                    <option value="ao-dai-tre-em">Áo dài trẻ em</option>
+                  </select>
                 </div>
                 <div>
                   <label className="text-xs font-semibold">Giá gốc (VNĐ)</label>
