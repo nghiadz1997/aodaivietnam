@@ -105,6 +105,8 @@ export const AdminPage: React.FC = () => {
   const [bTitle, setBTitle] = useState(heroBanner?.title || '');
   const [bSubtitle, setBSubtitle] = useState(heroBanner?.subtitle || '');
   const [bImage, setBImage] = useState(heroBanner?.image || '');
+  const [bImage2, setBImage2] = useState(banners[1]?.image || '');
+  const [bImage3, setBImage3] = useState(banners[2]?.image || '');
 
   // Add Coupon Form State
   const [cCode, setCCode] = useState('');
@@ -958,8 +960,14 @@ export const AdminPage: React.FC = () => {
             updateBanner(heroBanner.id, {
               title: bTitle,
               subtitle: bSubtitle,
-              image: bImage,
+              image: normalizeImageUrl(bImage),
             });
+            if (bImage2.trim()) {
+              updateBanner('ban-2', { image: normalizeImageUrl(bImage2) });
+            }
+            if (bImage3.trim()) {
+              updateBanner('ban-3', { image: normalizeImageUrl(bImage3) });
+            }
           }}
           className="mt-8 space-y-5 rounded-2xl border border-[#D4AF37]/30 bg-white p-6 shadow-sm"
         >
@@ -1006,14 +1014,31 @@ export const AdminPage: React.FC = () => {
                 type="url"
                 value={bImage}
                 onChange={(e) => setBImage(e.target.value)}
+                placeholder="Link ảnh Banner 1 (16:9)"
                 className="flex-1 rounded-xl border border-[#D4AF37]/40 px-4 py-2 text-sm"
+              />
+            </div>
+            <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <input
+                type="url"
+                value={bImage2}
+                onChange={(e) => setBImage2(e.target.value)}
+                placeholder="Link ảnh Banner 2 (16:9 - tùy chọn)"
+                className="rounded-xl border border-[#D4AF37]/40 px-4 py-2 text-sm"
+              />
+              <input
+                type="url"
+                value={bImage3}
+                onChange={(e) => setBImage3(e.target.value)}
+                placeholder="Link ảnh Banner 3 (16:9 - tùy chọn)"
+                className="rounded-xl border border-[#D4AF37]/40 px-4 py-2 text-sm"
               />
             </div>
             {bImage && (
               <img
-                src={bImage}
+                src={normalizeImageUrl(bImage)}
                 alt="Banner preview"
-                className="mt-4 h-48 w-full rounded-xl object-cover"
+                className="mt-4 aspect-[16/9] max-h-56 w-full rounded-xl object-cover"
               />
             )}
           </div>

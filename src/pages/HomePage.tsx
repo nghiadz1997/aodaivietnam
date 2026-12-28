@@ -24,8 +24,10 @@ export const HomePage: React.FC = () => {
   const heroSlides = [
     heroBanner?.image ||
       'https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=1800&q=85',
-    'https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=1800&q=85',
-    'https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=1800&q=85',
+    banners[1]?.image ||
+      'https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=1800&q=85',
+    banners[2]?.image ||
+      'https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=1800&q=85',
   ];
   const [slideIndex, setSlideIndex] = useState(0);
 
@@ -68,8 +70,8 @@ export const HomePage: React.FC = () => {
 
   return (
     <div className="overflow-x-hidden">
-      {/* HERO BANNER */}
-      <section className="relative flex min-h-[82vh] items-center justify-center overflow-hidden bg-[#2A1810] text-[#FFF8EE]">
+      {/* HERO BANNER (16:9) */}
+      <section className="relative flex min-h-[420px] w-full items-center justify-center overflow-hidden bg-[#2A1810] text-[#FFF8EE] sm:aspect-[16/9] sm:max-h-[82vh]">
         <AnimatePresence mode="wait">
           <motion.img
             key={heroSlides[slideIndex]}
