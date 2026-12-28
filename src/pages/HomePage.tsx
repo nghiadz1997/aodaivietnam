@@ -22,12 +22,9 @@ export const HomePage: React.FC = () => {
     useStore();
   const heroBanner = banners[0];
   const heroSlides = [
-    heroBanner?.image ||
-      'https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=1800&q=85',
-    banners[1]?.image ||
-      'https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=1800&q=85',
-    banners[2]?.image ||
-      'https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=1800&q=85',
+    'https://i.ibb.co/fdj1T47M/123.png',
+    'https://i.ibb.co/Qj79vHc2/456.png',
+    'https://i.ibb.co/cRghMR2/789.png',
   ];
   const [slideIndex, setSlideIndex] = useState(0);
 
