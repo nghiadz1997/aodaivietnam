@@ -73,6 +73,7 @@ export const AdminPage: React.FC = () => {
   const [tab, setTab] = useState<
     'dashboard' | 'products' | 'orders' | 'coupons' | 'reviews' | 'banners'
   >('dashboard');
+  const [adminCatFilter, setAdminCatFilter] = useState<'all' | CategorySlug>('all');
   const [showAddProduct, setShowAddProduct] = useState(false);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
 
@@ -425,7 +426,29 @@ export const AdminPage: React.FC = () => {
       {/* PRODUCTS TAB */}
       {tab === 'products' && (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-8">
-          <div className="mb-4 flex justify-end">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap gap-1.5">
+              {[
+                { slug: 'all', label: 'Tất cả' },
+                { slug: 'ao-dai-nu', label: 'Áo dài nữ' },
+                { slug: 'ao-dai-nam', label: 'Áo dài nam' },
+                { slug: 'ao-dai-cach-tan', label: 'Áo dài cách tân' },
+                { slug: 'ao-dai-tre-em', label: 'Áo dài trẻ em' },
+                { slug: 'ao-dai-gia-dinh', label: 'Áo dài gia đình' },
+              ].map((cat) => (
+                <button
+                  key={cat.slug}
+                  onClick={() => setAdminCatFilter(cat.slug as 'all' | CategorySlug)}
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                    adminCatFilter === cat.slug
+                      ? 'bg-[#2A1810] text-[#D4AF37]'
+                      : 'border border-[#D4AF37]/30 bg-white text-[#2A1810] hover:bg-[#F5EBD9]'
+                  }`}
+                >
+                  {cat.label}
+                </button>
+              ))}
+            </div>
             <button
               onClick={() => setShowAddProduct(!showAddProduct)}
               className="inline-flex items-center gap-2 rounded-full bg-[#A50021] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#D71920]"
@@ -562,7 +585,9 @@ export const AdminPage: React.FC = () => {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#F5EBD9]">
-                {products.map((p) => (
+                {products
+                  .filter((p) => adminCatFilter === 'all' || p.category === adminCatFilter)
+                  .map((p) => (
                   <tr key={p.id} className="hover:bg-[#FFF8EE]/50">
                     <td className="flex items-center gap-3 p-4">
                       <img
