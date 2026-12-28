@@ -75,10 +75,10 @@ export const HomePage: React.FC = () => {
             src={heroSlides[slideIndex]}
             alt="NOVA ÁO DÀI Tết 2027"
             referrerPolicy="no-referrer"
-            initial={{ opacity: 0, scale: 1.05 }}
-            animate={{ opacity: 0.6, scale: 1 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 0.85 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.9, ease: 'easeInOut' }}
+            transition={{ duration: 0.5, ease: 'easeInOut' }}
             className="absolute inset-0 h-full w-full object-cover"
           />
         </AnimatePresence>
