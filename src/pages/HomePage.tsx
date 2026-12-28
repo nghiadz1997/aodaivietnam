@@ -83,7 +83,7 @@ export const HomePage: React.FC = () => {
             className="absolute inset-0 h-full w-full object-cover"
           />
         </AnimatePresence>
-        <div className="absolute inset-0 bg-gradient-to-t from-[#1F110B] via-[#A50021]/45 to-[#1F110B]/70" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#3B0A14]/85 via-[#A50021]/30 to-[#2A1810]/45" />
 
         {/* Carousel Controls */}
         <button
