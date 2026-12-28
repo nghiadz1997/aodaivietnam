@@ -268,10 +268,43 @@ export const CheckoutPage: React.FC = () => {
                 <CreditCard className="h-5 w-5 text-[#A50021]" />
                 <div>
                   <p className="text-sm font-bold">Chuyển khoản ngân hàng</p>
-                  <p className="text-xs text-[#6B5344]">Mô phỏng thanh toán QR VietQR</p>
+                  <p className="text-xs text-[#6B5344]">Quét mã QR VietQR (MBBank)</p>
                 </div>
               </label>
             </div>
+
+            {paymentMethod === 'BANK_TRANSFER' && (
+              <div className="mt-4 flex flex-col items-center gap-4 rounded-2xl border border-[#D4AF37]/50 bg-[#FFF8EE] p-5 sm:flex-row">
+                <img
+                  src={`https://img.vietqr.io/image/MB-098999999-compact2.png?amount=${total}&addInfo=NOVA27&accountName=LE%20THANH%20NHAN`}
+                  alt="QR Thanh Toán MBBank"
+                  className="h-44 w-44 rounded-xl border border-[#D4AF37]/40 bg-white p-1.5 shadow-sm"
+                />
+                <div className="space-y-1.5 text-xs text-[#2A1810] sm:text-sm">
+                  <p className="font-serif text-base font-bold text-[#A50021]">
+                    Thông Tin Chuyển Khoản (Mô Phỏng VietQR)
+                  </p>
+                  <p>
+                    <strong>Ngân hàng:</strong> MBBank (Ngân hàng Quân Đội)
+                  </p>
+                  <p>
+                    <strong>Số tài khoản:</strong>{' '}
+                    <span className="font-mono font-bold text-[#A50021]">098999999</span>
+                  </p>
+                  <p>
+                    <strong>Chủ tài khoản:</strong>{' '}
+                    <span className="font-bold">LE THANH NHAN</span>
+                  </p>
+                  <p>
+                    <strong>Số tiền:</strong>{' '}
+                    <span className="font-bold text-[#A50021]">{formatVND(total)}</span>
+                  </p>
+                  <p className="text-xs text-[#6B5344]">
+                    Nội dung CK: <strong className="text-[#2A1810]">NOVA27 {phone || 'TETHCM'}</strong>
+                  </p>
+                </div>
+              </div>
+            )}
           </div>
         </div>
 

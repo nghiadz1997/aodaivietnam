@@ -25,6 +25,14 @@ export const ProductDetailPage: React.FC = () => {
   const [selectedImage, setSelectedImage] = useState(0);
   const [selectedColor, setSelectedColor] = useState(product.colors[0] || 'Đỏ ruby');
   const [selectedSize, setSelectedSize] = useState('M');
+  const [dadSize, setDadSize] = useState('L');
+  const [momSize, setMomSize] = useState('M');
+  const [boySize, setBoySize] = useState('4-5T');
+  const [girlSize, setGirlSize] = useState('Không chọn');
+  const isFamily = product.category === 'ao-dai-gia-dinh';
+  const effectiveSize = isFamily
+    ? `Bố: ${dadSize} | Mẹ: ${momSize}${boySize !== 'Không chọn' ? ` | Bé trai: ${boySize}` : ''}${girlSize !== 'Không chọn' ? ` | Bé gái: ${girlSize}` : ''}`
+    : selectedSize;
   const [quantity, setQuantity] = useState(1);
   const [showSizeGuide, setShowSizeGuide] = useState(false);
   const [reviewComment, setReviewComment] = useState('');
@@ -37,7 +45,7 @@ export const ProductDetailPage: React.FC = () => {
     .slice(0, 4);
 
   const handleBuyNow = () => {
-    addToCart(product, selectedColor, selectedSize, quantity);
+    addToCart(product, selectedColor, effectiveSize, quantity);
     navigate('/checkout');
   };
 
@@ -166,7 +174,7 @@ export const ProductDetailPage: React.FC = () => {
           <div className="mt-6">
             <div className="flex items-center justify-between">
               <p className="text-xs font-semibold text-[#2A1810]">
-                Kích thước: <span className="text-[#A50021]">{selectedSize}</span>
+                Kích thước: <span className="text-[#A50021]">{effectiveSize}</span>
               </p>
               <button
                 onClick={() => setShowSizeGuide(!showSizeGuide)}
@@ -175,21 +183,75 @@ export const ProductDetailPage: React.FC = () => {
                 <Ruler className="h-3.5 w-3.5" /> Bảng hướng dẫn chọn size
               </button>
             </div>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {product.sizes.map((s) => (
-                <button
-                  key={s}
-                  onClick={() => setSelectedSize(s)}
-                  className={`h-10 w-12 rounded-xl border text-xs font-bold transition ${
-                    selectedSize === s
-                      ? 'border-[#A50021] bg-[#A50021] text-white'
-                      : 'border-[#D4AF37]/40 bg-white text-[#2A1810]'
-                  }`}
-                >
-                  {s}
-                </button>
-              ))}
-            </div>
+
+            {isFamily ? (
+              <div className="mt-3 grid grid-cols-2 gap-3 rounded-xl border border-[#D4AF37]/30 bg-white p-3.5 text-xs">
+                <div>
+                  <label className="font-semibold text-[#2A1810]">Size Bố</label>
+                  <select
+                    value={dadSize}
+                    onChange={(e) => setDadSize(e.target.value)}
+                    className="mt-1 w-full rounded-lg border border-[#D4AF37]/40 px-2.5 py-1.5"
+                  >
+                    {['M', 'L', 'XL', 'XXL'].map((s) => (
+                      <option key={s} value={s}>{s}</option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="font-semibold text-[#2A1810]">Size Mẹ</label>
+                  <select
+                    value={momSize}
+                    onChange={(e) => setMomSize(e.target.value)}
+                    className="mt-1 w-full rounded-lg border border-[#D4AF37]/40 px-2.5 py-1.5"
+                  >
+                    {['S', 'M', 'L', 'XL'].map((s) => (
+                      <option key={s} value={s}>{s}</option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="font-semibold text-[#2A1810]">Size Bé Trai</label>
+                  <select
+                    value={boySize}
+                    onChange={(e) => setBoySize(e.target.value)}
+                    className="mt-1 w-full rounded-lg border border-[#D4AF37]/40 px-2.5 py-1.5"
+                  >
+                    {['Không chọn', '2-3T', '4-5T', '6-7T', '8-10T'].map((s) => (
+                      <option key={s} value={s}>{s}</option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="font-semibold text-[#2A1810]">Size Bé Gái</label>
+                  <select
+                    value={girlSize}
+                    onChange={(e) => setGirlSize(e.target.value)}
+                    className="mt-1 w-full rounded-lg border border-[#D4AF37]/40 px-2.5 py-1.5"
+                  >
+                    {['Không chọn', '2-3T', '4-5T', '6-7T', '8-10T'].map((s) => (
+                      <option key={s} value={s}>{s}</option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+            ) : (
+              <div className="mt-2 flex flex-wrap gap-2">
+                {product.sizes.map((s) => (
+                  <button
+                    key={s}
+                    onClick={() => setSelectedSize(s)}
+                    className={`h-10 w-12 rounded-xl border text-xs font-bold transition ${
+                      selectedSize === s
+                        ? 'border-[#A50021] bg-[#A50021] text-white'
+                        : 'border-[#D4AF37]/40 bg-white text-[#2A1810]'
+                    }`}
+                  >
+                    {s}
+                  </button>
+                ))}
+              </div>
+            )}
             {showSizeGuide && (
               <div className="mt-3 rounded-xl border border-[#D4AF37]/40 bg-white p-4 text-xs">
                 <p className="font-bold text-[#A50021]">Bảng Size Áo Dài Chuẩn NOVA</p>
@@ -219,7 +281,7 @@ export const ProductDetailPage: React.FC = () => {
             </div>
 
             <button
-              onClick={() => addToCart(product, selectedColor, selectedSize, quantity)}
+              onClick={() => addToCart(product, selectedColor, effectiveSize, quantity)}
               disabled={product.stock <= 0}
               className="flex flex-1 items-center justify-center gap-2 rounded-full bg-[#A50021] px-6 py-3.5 text-sm font-bold text-white shadow-lg transition hover:bg-[#D71920] disabled:bg-gray-400"
             >
